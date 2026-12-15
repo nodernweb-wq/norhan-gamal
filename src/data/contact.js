@@ -14,16 +14,19 @@ const contact = {
     { label: "Behance @nourhangamal7", href: "https://www.behance.net/nourhangamal7", variant: "light" },
   ],
   form: {
-    // الفورم بيفتح تطبيق الإيميل (mailto). لما تربط لوحة التحكم/API غيّر action هنا.
+    // لما العميل يدوس Send بيفتح واتساب (رقم نورهان من links) برسالة جاهزة.
+    // لو رقم الواتساب فاضي بيفتح الإيميل بدل كده (action).
     action: "mailto:nourhangamal133@gmail.com",
-    method: "post",
-    encType: "text/plain",
     nameLabel: "Name",
     namePlaceholder: "Your name",
     emailLabel: "Email",
     emailPlaceholder: "you@studio.com",
     projectLabel: "What are you making?",
     projectOptions: ["Set", "Interior", "Fashion", "Collage", "Other"],
+    messageLabel: "Message",
+    messagePlaceholder: "Tell me a bit about what you need…",
+    // القالب: {name} {email} {project} {message}
+    messageTemplate: "Hello Nourhan,\nName: {name}\nEmail: {email}\nProject: {project}\nMessage: {message}",
     submitLabel: "Send it",
   },
 };

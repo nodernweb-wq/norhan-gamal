@@ -58,8 +58,6 @@ export async function generateMetadata() {
     images: [site.seo.ogImage],
     ...(site.seo.twitterHandle ? { creator: site.seo.twitterHandle, site: site.seo.twitterHandle } : {}),
   },
-  // أيقونة مؤقتة فاضية (تمنع 404). ضع icon.png في src/app/ لما تجهز الأيقونة وامسح السطر ده
-  icons: { icon: "data:," },
   robots: {
     index: true,
     follow: true,

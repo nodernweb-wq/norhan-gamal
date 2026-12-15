@@ -11,6 +11,15 @@ const COL = "site";
 const DOC = "content";
 const DEV_FILE = path.join(process.cwd(), ".data", "content.json");
 
+// بيدمج المحفوظ فوق الافتراضي: أي حقل جديد في الكود بيظهر حتى لو القسم محفوظ قبل كده
+const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+const deepMerge = (base, over) => {
+  if (!isObj(base) || !isObj(over)) return over === undefined ? base : over;
+  const out = { ...base };
+  for (const k of Object.keys(over)) out[k] = deepMerge(base[k], over[k]);
+  return out;
+};
+
 export const EDITABLE_KEYS = Object.keys(defaults);
 
 async function readStored() {
@@ -31,7 +40,7 @@ export async function getContent() {
     console.error("[content] fallback to defaults:", e?.message);
   }
   const out = { ...defaults };
-  for (const k of EDITABLE_KEYS) if (stored[k] !== undefined) out[k] = stored[k];
+  for (const k of EDITABLE_KEYS) if (stored[k] !== undefined) out[k] = deepMerge(defaults[k], stored[k]);
   // الدومين واللغة بيتحكم فيهم الكود/الـ env مش اللوحة
   out.site = { ...out.site, url: defaults.site.url, locale: defaults.site.locale };
   return out;

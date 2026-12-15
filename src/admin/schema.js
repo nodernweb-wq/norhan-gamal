@@ -228,9 +228,11 @@ export const SECTIONS = [
         { key: "variant", type: "select", label: "الشكل", options: VARIANTS },
       ] },
       { key: "form", type: "obj", label: "نموذج التواصل", fields: [
-        { key: "action", type: "text", label: "الإيميل اللي بتوصله الرسائل", hint: "بالشكل mailto:name@gmail.com" },
+        { key: "action", type: "text", label: "إيميل احتياطي (لو رقم الواتساب فاضي)", hint: "بالشكل mailto:name@gmail.com" },
         { key: "nameLabel", type: "text", label: "عنوان حقل الاسم" }, { key: "namePlaceholder", type: "text", label: "مثال حقل الاسم" },
         { key: "emailLabel", type: "text", label: "عنوان حقل الإيميل" }, { key: "emailPlaceholder", type: "text", label: "مثال حقل الإيميل" },
+        { key: "messageLabel", type: "text", label: "عنوان حقل الرسالة" }, { key: "messagePlaceholder", type: "text", label: "مثال حقل الرسالة" },
+        { key: "messageTemplate", type: "multiline", tall: true, label: "قالب رسالة الواتساب", hint: "استخدم {name} {email} {project} {message}" },
         { key: "projectLabel", type: "text", label: "عنوان الاختيار" }, { key: "projectOptions", type: "strlist", label: "الاختيارات (واحد في كل سطر)" },
         { key: "submitLabel", type: "text", label: "نص زر الإرسال" },
       ] },
